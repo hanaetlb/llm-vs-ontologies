@@ -946,36 +946,46 @@
     <p>Percentages = softmax over these three illustrative logits (5.0 / 1.9 / 1.2), recalculated and matching.</p>
   </aside>
 </section>
-<section id="s3-demo" class="mw" data-background-gradient="linear-gradient(160deg,#ffffff 40%,#fff7e6 100%)">
-  <div class="m-frame dm-frame">
+
+
+<!-- s3-demo · Live demo (3.2) -->
+<section id="s3-demo" class="mw"
+         data-background-gradient="linear-gradient(160deg,#ffffff 40%,#fff7e6 100%)">
+  <div class="m-frame">
     <p class="m-label m-label--llm m-center">3.2 · Live demo</p>
     <h2 class="m-title">Same prompt, three temperatures</h2>
-    <p class="dm-quote">“Write a one-line poem about the sea.”</p>
-    <p class="dm-meta">Qwen2.5-1.5B-Instruct · Google Colab · Hugging Face transformers · 20 tokens max</p>
-    <div class="dm-grid">
-      <div class="dm-col fragment">
-        <div class="dm-head">T = 0</div>
-        <div class="dm-run"><span class="dm-lbl">Run 1</span>The sea whispers secrets deep, A vast expanse of endless blue, Whose waves crash against the</div>
-        <div class="dm-run"><span class="dm-lbl">Run 2</span>The sea whispers secrets deep, A vast expanse of endless blue, Whose waves crash against the</div>
-        <div class="dm-verdict v-same">Identical</div>
+    <p class="m-text m-center"><b class="m-t-navy">“Describe the color blue to someone who has never seen it. Answer in one sentence.”</b></p>
+    <p class="m-small m-center">Qwen2.5-1.5B-Instruct · Google Colab · Hugging Face transformers · 20 tokens max</p>
+
+    <div class="m-grid-3">
+      <div class="m-demo-col fragment">
+        <div class="m-demo-col__head">T = 0</div>
+        <div class="m-run"><span class="m-label">Run 1</span>Blue is a calming and cool hue that evokes feelings of tranquility and depth.</div>
+        <div class="m-run"><span class="m-label">Run 2</span>Blue is a calming and cool hue that evokes feelings of tranquility and depth.</div>
+        <p class="m-label m-label--onto m-verdict">IDENTICAL</p>
       </div>
-      <div class="dm-col fragment">
-        <div class="dm-head">T = 0.8</div>
-        <div class="dm-run"><span class="dm-lbl">Run 1</span>The waves caress the shore, A symphony of blue and moonlight's glow.</div>
-        <div class="dm-run"><span class="dm-lbl">Run 2</span>Blue waters kiss the sky, Whispers of the endless sea.</div>
-        <div class="dm-verdict v-diff">Different but coherent</div>
+      <div class="m-demo-col fragment">
+        <div class="m-demo-col__head">T = 0.8</div>
+        <div class="m-run"><span class="m-label">Run 1</span>Blue is a cool, calm hue that evokes feelings of tranquility and depth.</div>
+        <div class="m-run"><span class="m-label">Run 2</span>Blue is the hue of unseen oceans and distant skies, often associated with tranquility and depth.</div>
+        <p class="m-label m-label--llm m-verdict">MOSTLY THE FAVOURITE, SOMETIMES NEW</p>
       </div>
-      <div class="dm-col fragment">
-        <div class="dm-head">T = 1.5</div>
-        <div class="dm-run"><span class="dm-lbl">Run 1</span>The sea sparkles bright, A deep blue tribute to light.</div>
-        <div class="dm-run"><span class="dm-lbl">Run 2</span>Amidst vast glacial waves, dreams whisper airborne, ע.DriverManager Glory распол機ム It forb</div>
-        <div class="dm-verdict v-bad">Run 2 falls apart</div>
+      <div class="m-demo-col fragment">
+        <div class="m-demo-col__head">T = 1.5</div>
+        <div class="m-run"><span class="m-label">Run 1</span>Blue is associated with cleanliness, calmness, and<mark class="m-rare">梦境</mark>(moon reflections subtly glowing). Its undeniable c<span class="m-rare-note">梦境 = Chinese for ‘dreamland’: a very rare token picked</span></div>
+        <div class="m-run"><span class="m-label">Run 2</span>Blue is a peaceful and cool hue that often evokes thoughts of celestial bodies, water, and tranqu</div>
+        <p class="m-label m-label--llm m-verdict">RARE TOKENS APPEAR</p>
       </div>
     </div>
-    <p class="dm-foot">T = 0 outputs are cut off by the 20-token limit.</p>
+
+    <p class="m-small m-center m-bottom">Some outputs are cut off by the 20-token limit.</p>
   </div>
-  <aside class="notes"><p><strong>Say:</strong> "Same prompt, three temperatures, two runs each. At temperature 0 the two answers are identical, word for word: the model always takes its favourite word. At 0.8 the answers differ but stay coherent. At 1.5, the first run is still fine, but the second falls apart: rare tokens get picked and the line turns into noise. The model's knowledge is the same in all six answers. Only the dice changed."</p><p>Real outputs, shown as generated. Settings: max_new_tokens=20, top_k=0, top_p=1.0; T = 0 is greedy (do_sample=False).</p></aside>
+  <aside class="notes">
+    <p><strong>Say:</strong> "Same question, three temperatures, two runs each. At temperature 0, both answers are identical, word for word: the model always picks its favourite word. At 0.8, the first answer is almost the same, because the favourite word still usually wins, but the second one is new: 'unseen oceans and distant skies'. At 1.5, look at the first answer: in the middle of an English sentence, it switches to Chinese. 梦境 means 'dreamland'. The dice is so flat that a very rare token got picked. The model's knowledge is identical in all six answers. Only the dice changed."</p>
+    <p>Real outputs, shown exactly as generated (not edited). Settings: max_new_tokens=20, top_k=0, top_p=1.0; T = 0 is greedy (do_sample=False).</p>
+  </aside>
 </section>
+
 <section id="s3-demo-code" class="mw" data-background-gradient="linear-gradient(160deg,#ffffff 40%,#fff7e6 100%)">
   <div class="m-frame">
     <p class="m-label m-label--llm m-center">3.2 · Backup</p>
